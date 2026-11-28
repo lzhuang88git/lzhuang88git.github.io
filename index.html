@@ -3,113 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Website</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      color: #1f2937;
-      background: #f9fafb;
-    }
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 1rem 2rem;
-    }
-    nav {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo { font-weight: 700; font-size: 1.125rem; color: #111827; text-decoration: none; }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a { color: #4b5563; text-decoration: none; font-size: 0.95rem; }
-    .nav-links a:hover { color: #111827; }
-    main { max-width: 960px; margin: 0 auto; padding: 3rem 2rem; }
-    .hero {
-      text-align: center;
-      padding: 3rem 1rem;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      margin-bottom: 2.5rem;
-    }
-    .hero h1 { font-size: 2.25rem; color: #111827; margin-bottom: 0.75rem; }
-    .hero p { color: #4b5563; max-width: 560px; margin: 0 auto 1.5rem; }
-    .btn {
-      display: inline-block;
-      background: #2563eb;
-      color: #ffffff;
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .btn:hover { background: #1d4ed8; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-    .card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; color: #111827; }
-    .card p { color: #4b5563; font-size: 0.95rem; }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: #6b7280;
-      font-size: 0.875rem;
-      border-top: 1px solid #e5e7eb;
-      background: #ffffff;
-    }
-  </style>
+  <title>Tenergy — The Leader in Total Power Solutions (Migration Prototype)</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="#" class="logo">My Website</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <!-- Subtle Migration Prototype Ribbon -->
+  <div id="proto-banner" class="proto-banner">
+    <span>
+      <strong>Platform Migration Simulation:</strong> Static HTML/CSS/JS prototype of <code>tenergy.com</code> (zero NetSuite dependency).
+    </span>
+    <button type="button" id="proto-dismiss" class="proto-dismiss" aria-label="Dismiss banner">&times;</button>
+  </div>
 
-  <main>
-    <section class="hero">
-      <h1>Welcome to My Website</h1>
-      <p>This is a starter skeleton website hosted on GitHub Pages. Customize this text, layout, and styles to make it your own.</p>
-      <a href="#projects" class="btn">Explore</a>
-    </section>
+  <div id="innerwrapper">
+    <!-- HEADER -->
+    <header id="site-header">
+      <div class="header-top">
+        <a href="#/" class="brand-logo" aria-label="Tenergy Home">
+          <svg class="tenergy-svg-logo" viewBox="0 0 280 58" width="235" height="49" role="img" aria-label="TENERGY The Leader in Total Power Solutions">
+            <!-- Stylized italicized TENERGY wordmark with lightning bolt N -->
+            <g transform="skewX(-12)">
+              <text x="8" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#CF1F2E" letter-spacing="0.5">TE</text>
+              <!-- Lightning bolt forming the N -->
+              <polygon points="62,6 70,6 68,21 76,21 61,48 64,28 56,28" fill="#CF1F2E" />
+              <text x="79" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="33" fill="#CF1F2E" letter-spacing="0.5">ERGY</text>
+            </g>
+            <text x="48" y="51" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#555555">
+              The Leader in Total <tspan fill="#7AC143" font-weight="700">Power</tspan> Solutions
+            </text>
+          </svg>
+        </a>
 
-    <section id="about" class="grid">
-      <div class="card">
-        <h2>About</h2>
-        <p>Write a short introduction about yourself or what this site is for.</p>
+        <div id="userInfo" class="utility-links">
+          <a href="#/account?mode=login" id="util-login">Login</a>
+          <span class="pipe">|</span>
+          <a href="#/account?mode=register" id="util-register">Register</a>
+          <span class="pipe">|</span>
+          <a href="#/request-proposal">Request Proposal</a>
+          <span class="pipe">|</span>
+          <a href="#/account">My Account</a>
+          <span class="pipe">|</span>
+          <a href="#/basket" id="util-basket">Items in Basket (<span id="basket-count">0</span>)</a>
+        </div>
       </div>
-      <div id="projects" class="card">
-        <h2>Projects</h2>
-        <p>Showcase your work, links, or ideas here as you build out the site.</p>
-      </div>
-      <div id="contact" class="card">
-        <h2>Contact</h2>
-        <p>Add your email, social links, or a way for visitors to reach you.</p>
-      </div>
-    </section>
-  </main>
 
-  <footer>
-    <p>&copy; 2026 My Website. Hosted with GitHub Pages.</p>
-  </footer>
+      <!-- MAIN NAVIGATION + SEARCH -->
+      <nav id="topNavigation" class="main-nav-bar" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#/markets" data-nav="markets">Markets &amp; Applications</a></li>
+          <li class="pipe">|</li>
+          <li><a href="#/power-technology" data-nav="power-technology">Power Technology</a></li>
+          <li class="pipe">|</li>
+          <li><a href="#/products-services" data-nav="products-services">Products &amp; Services</a></li>
+          <li class="pipe">|</li>
+          <li><a href="#/battery-design" data-nav="battery-design">Battery Design</a></li>
+          <li class="pipe">|</li>
+          <li><a href="#/about" data-nav="about">About</a></li>
+          <li class="pipe">|</li>
+          <li><a href="#/contact" data-nav="contact">Contact</a></li>
+          <li class="pipe">|</li>
+          <li><a href="#/shop" data-nav="shop" class="nav-shop">Shop</a></li>
+        </ul>
+
+        <form id="searchForm" class="search-wrapper" role="search">
+          <input type="search" id="txtSearch" placeholder="Search . . ." aria-label="Search Tenergy catalog and solutions" />
+          <button type="submit" class="search-btn" aria-label="Submit search">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#ffffff" stroke-width="2.2">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <line x1="12.5" y1="12.5" x2="17" y2="17" />
+            </svg>
+          </button>
+        </form>
+      </nav>
+    </header>
+
+    <!-- DYNAMIC ROUTE OUTLET -->
+    <main id="app-main" aria-live="polite"></main>
+
+    <!-- FOOTER -->
+    <footer id="div__footer">
+      <div id="menuFooter" class="footer-links">
+        <a href="#/">Home</a>
+        <span class="pipe">|</span>
+        <a href="#/markets">Markets &amp; Applications</a>
+        <span class="pipe">|</span>
+        <a href="#/products-services">Products &amp; Services</a>
+        <span class="pipe">|</span>
+        <a href="#/power-technology">Power Technology</a>
+        <span class="pipe">|</span>
+        <a href="#/about">About Tenergy</a>
+        <span class="pipe">|</span>
+        <a href="#/contact">Contact Us</a>
+      </div>
+      <div class="lastTextFooter">
+        &copy; Tenergy.com (Simulated Prototype)
+        <span class="sep">/</span>
+        <a href="#/sitemap">Site map</a>
+        <span class="sep">/</span>
+        <a href="#/blog">Blog</a>
+        <span class="sep">/</span>
+        <a href="#/rss">Subscribe via RSS Feed</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <div id="quickview-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+      <button type="button" class="modal-close" id="qv-close" aria-label="Close modal">&times;</button>
+      <div id="qv-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
